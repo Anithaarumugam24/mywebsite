@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASK Medicine — Bulk Wholesale</title>
+<link href="https://www.1001fonts.com/bilderberg-font.html" rel="stylesheet">
+</head>
+<link rel="stylesheet" href="style.css">
+<div class="toast" id="toast"></div>
+
+<!-- REMINDER MODAL -->
+<div class="modal-bg" id="rem-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="D('rem-modal').classList.remove('on')">✕</button>
+    <h3>🔔 Monthly Tablet Reminder</h3>
+    <div class="reminder-msg" id="rem-msg"></div>
+    <div class="modal-btns">
+      <button class="btn" onclick="D('rem-modal').classList.remove('on');navTo('pg-home')">💊 Order Now</button>
+      <button class="btn ghost" onclick="D('rem-modal').classList.remove('on')">Later</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LOGIN ══ -->
+<div class="page on" id="pg-login">
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="auth-inner">
+        <div class="brand">ASK<em>med</em></div>
+        <div class="brand-sub">Bulk Medical Wholesale Platform<br>for Shop Owners across India</div>
+        <div class="feat"><i>📦</i><div><strong>Bulk Wholesale Pricing</strong><span>Best rates — direct from source</span></div></div>
+        <div class="feat"><i>🚀</i><div><strong>Fast Delivery</strong><span>Same / next day to your shop</span></div></div>
+        <div class="feat"><i>💊</i><div><strong>20,000+ Medicines</strong><span>All top brands listed</span></div></div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="abox">
+        <h2>Welcome Back 👋</h2>
+        <p class="sub">Sign in to your ASK Medicine account</p>
+        <div class="alert err" id="li-err"></div>
+        <div class="fg">
+          <label>Email ID</label>
+          <input class="plain" type="email" id="li-email" placeholder="yourshop@email.com" autocomplete="email">
+          <div class="field-err" id="li-email-err">Please enter a valid email address</div>
+        </div>
+        <div class="fg">
+          <label>Password</label>
+          <div class="input-wrap">
+            <input type="password" id="li-pass" placeholder="Enter your password" autocomplete="current-password">
+            <button class="eye" onclick="toggleEye('li-pass',this)" type="button">👁️</button>
+          </div>
+          <div class="field-err" id="li-pass-err">Password cannot be empty</div>
+        </div>
+        <div class="fl"><a onclick="go('pg-forgot')">Forgot Password?</a></div>
+        <button class="btn" onclick="doLogin()">Login to Account</button>
+        <div class="divider">or continue with</div>
+        <div class="social-btns">
+          <button class="btn g-btn" onclick="socialLogin('google')">
+            <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Continue with Google
+          </button>
+          <button class="btn fb-btn" onclick="socialLogin('facebook')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Continue with Facebook
+          </button>
+        </div>
+        <div class="sw">Don't have an account? <a onclick="go('pg-register')">Create Account</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ REGISTER ══ -->
+<div class="page" id="pg-register">
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="auth-inner">
+        <div class="brand">ASK<em>med</em></div>
+        <div class="brand-sub">Join 10,000+ Medical Shop Owners</div>
+        <div class="feat"><i>🏥</i><div><strong>Shop Owner Exclusive</strong><span>Built for retail pharmacies</span></div></div>
+        <div class="feat"><i>💰</i><div><strong>Save Up to 40%</strong><span>Wholesale — no middlemen</span></div></div>
+        <div class="feat"><i>🔔</i><div><strong>Monthly Reminders</strong><span>Never run out of stock</span></div></div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="abox" style="max-width:440px;">
+        <h2>Create Account</h2>
+        <p class="sub">All fields marked <span class="mand">*</span> are mandatory</p>
+        <div class="alert err" id="rg-err"></div>
+        <div class="frow">
+          <div class="fg"><label>Full Name <span class="mand">*</span></label><input class="plain" type="text" id="rg-name" placeholder="Your full name"></div>
+          <div class="fg"><label>Phone Number <span class="mand">*</span></label><input class="plain" type="tel" id="rg-phone" placeholder="10-digit mobile" maxlength="10"></div>
+        </div>
+        <div class="fg"><label>Shop Name <span class="mand">*</span></label><input class="plain" type="text" id="rg-shop" placeholder="Your medical shop name"></div>
+        <div class="fg"><label>Shop Location <span class="mand">*</span></label><input class="plain" type="text" id="rg-loc" placeholder="City, Street, Area"></div>
+        <div class="fg">
+          <label>Email ID <span class="mand">*</span></label>
+          <input class="plain" type="email" id="rg-email" placeholder="yourshop@email.com" autocomplete="email">
+          <div class="field-err" id="rg-email-err">Please enter a valid email (e.g. name@domain.com)</div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Country <span class="mand">*</span></label><select id="rg-country"><option value="">Select Country</option><option>India</option><option>Sri Lanka</option><option>Bangladesh</option><option>Nepal</option><option>UAE</option></select></div>
+          <div class="fg"><label>State <span class="mand">*</span></label><select id="rg-state"><option value="">Select State</option><option>Tamil Nadu</option><option>Kerala</option><option>Karnataka</option><option>Andhra Pradesh</option><option>Telangana</option><option>Maharashtra</option><option>Delhi</option><option>Gujarat</option><option>West Bengal</option><option>Other</option></select></div>
+        </div>
+        <div class="fg">
+          <label>Password <span class="mand">*</span></label>
+          <div class="input-wrap">
+            <input type="password" id="rg-pass" placeholder="Min 6 characters" autocomplete="new-password">
+            <button class="eye" onclick="toggleEye('rg-pass',this)" type="button">👁️</button>
+          </div>
+          <div class="field-err" id="rg-pass-err">Password must be at least 6 characters</div>
+        </div>
+        <button class="btn" onclick="doRegister()">Create My Account</button>
+        <div class="sw">Already have an account? <a onclick="go('pg-login')">Login</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FORGOT ══ -->
+<div class="page" id="pg-forgot">
+  <div class="fg-wrap">
+    <div class="fg-box">
+      <h2>Forgot Password 🔑</h2>
+      <p>Enter your registered email and we'll send a reset link immediately.</p>
+      <div class="fg">
+        <label>Email ID</label>
+        <input class="plain" type="email" id="fg-email" placeholder="yourshop@email.com">
+        <div class="field-err" id="fg-email-err">Please enter a valid email address</div>
+      </div>
+      <div class="alert err" id="fg-err"></div>
+      <div class="alert ok" id="fg-ok"></div>
+      <button class="btn" onclick="doForgot()">Send Reset Link</button>
+      <div class="back-lnk" onclick="go('pg-login')">← Back to Login</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HOME ══ -->
+<div class="page" id="pg-home">
+  <!-- Overlays (fixed, outside all content flow) -->
+  <div class="sb-ov" id="sb-ov" onclick="closeSB()"></div>
+  <div class="cp-ov" id="cp-ov" onclick="closeCart()"></div>
+  <!-- Sidebar -->
+  <div class="sb" id="sidebar">
+    <div class="sb-h">
+      <div class="nav-logo">ASK<em>med</em></div>
+      <button class="sb-x" onclick="closeSB()">✕</button>
+    </div>
+    <div class="u-card">
+      <div class="u-av" id="sb-av">A</div>
+      <div class="u-name" id="sb-nm">—</div>
+      <div class="u-shop" id="sb-sh">🏥 —</div>
+      <div class="u-inf" id="sb-ph">📞 —</div>
+      <div class="u-inf" id="sb-em">✉️ —</div>
+      <div class="u-inf" id="sb-lc">📍 —</div>
+    </div>
+    <div class="sb-nav">
+      <div class="sb-lnk on" onclick="navTo('pg-home')">🏠 Home</div>
+      <div class="sb-lnk" onclick="navTo('pg-wishlist')">❤️ My Wishlist</div>
+      <div class="sb-lnk" onclick="navTo('pg-feedback')">⭐ Reviews &amp; Feedback</div>
+      <div class="sb-lnk" onclick="navTo('pg-about')">ℹ️ About Us</div>
+      <div class="sb-lnk" onclick="navTo('pg-contact')">📞 Contact Us</div>
+      <div class="sb-lnk" onclick="navTo('pg-orders')">📦 My Orders</div>
+    </div>
+    <div class="sb-out" onclick="doLogout()">🚪 Logout</div>
+  </div>
+  <!-- Cart Panel -->
+  <div class="cp" id="cart-panel">
+    <div class="cp-h"><h3>🛒 Your Cart</h3><button class="cp-x" onclick="closeCart()">✕</button></div>
+    <div class="cp-body" id="cp-body"></div>
+    <div class="cp-foot" id="cp-foot" style="display:none">
+      <div class="cp-tot-row"><span>Total Amount</span><strong id="cp-tot">₹0</strong></div>
+      <button class="btn" onclick="goToOrder()">Proceed to Order →</button>
+    </div>
+  </div>
+  <!-- Nav -->
+  <nav class="nav">
+    <button class="ham" onclick="openSB()"><span></span><span></span><span></span></button>
+    <div class="nav-logo">ASK<em>med</em></div>
+    <div class="nav-right">
+      <div class="icon-btn" onclick="navTo('pg-wishlist')">❤️<div class="badge" id="wc">0</div></div>
+      <div class="icon-btn" onclick="openCart()">🛒<div class="badge" id="cc">0</div></div>
+    </div>
+  </nav>
+  <!-- Home Content -->
+  <div class="home-wrap">
+    <div class="hero-sec">
+      <div class="greet" id="h-greet"></div>
+      <div class="hero-title">Welcome to <em>ASK Medicine</em> 💊</div>
+      <div class="s-bar">
+        <span style="color:#8b949e">🔍</span>
+        <input type="text" id="srch" placeholder="Search medicine name, brand, category..." oninput="handleSearch(this.value)">
+        <button class="s-clr" id="s-clr" onclick="clearSearch()">✕</button>
+      </div>
+      <div class="qs-lbl">Quick Search</div>
+      <div class="chips" id="chips-row">
+        <div class="chip" onclick="chipS(this,'Cipla')">Cipla</div>
+        <div class="chip" onclick="chipS(this,'Sun Pharma')">Sun Pharma</div>
+        <div class="chip" onclick="chipS(this,'Mankind')">Mankind</div>
+        <div class="chip" onclick="chipS(this,'Abbott')">Abbott</div>
+        <div class="chip" onclick="chipS(this,'Paracetamol')">Paracetamol</div>
+        <div class="chip" onclick="chipS(this,'Metformin')">Metformin</div>
+        <div class="chip" onclick="chipS(this,'Amoxicillin')">Amoxicillin</div>
+        <div class="chip" onclick="chipS(this,'Vitamin')">Vitamins</div>
+        <div class="chip" onclick="chipS(this,'Omeprazole')">Omeprazole</div>
+        <div class="chip" onclick="chipS(this,'Diabetes')">Diabetes</div>
+        <div class="chip" onclick="chipS(this,'BP')">BP / Heart</div>
+        <div class="chip" onclick="chipS(this,'Cough')">Cough &amp; Cold</div>
+        <div class="chip" onclick="chipS(this,'Skin')">Skin Care</div>
+        <div class="chip" onclick="chipS(this,'Thyroid')">Thyroid</div>
+        <div class="chip" onclick="chipS(this,'Monthly')">Monthly Tablets</div>
+      </div>
+    </div>
+    <div class="cat-scroll" id="cat-scroll"></div>
+    <div class="p-head">
+      <h3 id="p-lbl">All Products</h3>
+      <span class="p-cnt" id="p-cnt"></span>
+    </div>
+    <div class="p-grid" id="p-grid"></div>
+  </div>
+  <!-- Bottom Nav -->
+  <div class="bot-nav">
+    <div class="bn on" onclick="navTo('pg-home')"><span class="bi">🏠</span>Home</div>
+    <div class="bn" onclick="navTo('pg-wishlist')"><span class="bi">❤️</span>Wishlist</div>
+    <div class="bn" onclick="navTo('pg-feedback')"><span class="bi">⭐</span>Reviews</div>
+    <div class="bn" onclick="navTo('pg-contact')"><span class="bi">📞</span>Contact</div>
+    <div class="bn" onclick="navTo('pg-about')"><span class="bi">ℹ️</span>About</div>
+    <div class="bn" onclick="navTo('pg-orders')"><span class="bi">📦</span>Orders</div>
+  </div>
+</div><!-- end pg-home -->
+
+<!-- ══ PRODUCT DETAIL ══ -->
+<div class="page" id="pg-detail">
+  <nav class="nav">
+    <button class="icon-btn" onclick="navTo('pg-home')" style="font-size:.72rem;width:auto;padding:0 10px;font-weight:700;">← Back</button>
+    <div class="nav-logo">ASK<em>med</em></div>
+    <div class="icon-btn" onclick="openCart()">🛒<div class="badge" id="cc-d">0</div></div>
+  </nav>
+  <div class="pd-wrap">
+    <div class="pd-img-box" id="pd-img">💊</div>
+    <div class="pd-body">
+      <div class="pd-brand" id="pd-brand"></div>
+      <div class="pd-name" id="pd-name"></div>
+      <div class="pd-generic" id="pd-generic"></div>
+      <div class="pd-price-big" id="pd-price"></div>
+      <div class="pd-unit" id="pd-unit"></div>
+      <div class="info-card">
+        <h4>📋 Product Details</h4>
+        <div class="i-row"><span>Brand</span><strong id="pdi-brand"></strong></div>
+        <div class="i-row"><span>Generic Name</span><strong id="pdi-gen"></strong></div>
+        <div class="i-row"><span>Category</span><strong id="pdi-cat"></strong></div>
+        <div class="i-row"><span>Pack Size</span><strong id="pdi-unit"></strong></div>
+        <div class="i-row"><span>Availability</span><strong id="pdi-stock"></strong></div>
+        <div class="i-row"><span>Wholesale Price</span><strong id="pdi-price"></strong></div>
+      </div>
+      <div class="info-card">
+        <h4>💡 Uses &amp; Benefits</h4>
+        <p class="uses-p" id="pd-uses"></p>
+      </div>
+      <div class="notify-card" id="notify-card" style="display:none">
+        <h4>⚠️ Out of Stock — Get Notified!</h4>
+        <p>Enter your mobile number and we'll WhatsApp you when it's back in stock.</p>
+        <input type="tel" id="notify-inp" placeholder="Enter your 10-digit mobile number" maxlength="10">
+        <div class="alert err" id="notify-err"></div>
+        <div class="alert ok" id="notify-ok"></div>
+        <button class="btn red" onclick="submitNotify()">🔔 Notify Me When Available</button>
+      </div>
+      <div class="info-card">
+        <h4>⭐ Ratings &amp; Reviews</h4>
+        <div class="avg-row" id="pd-avg"></div>
+        <div id="pd-rv-list"></div>
+        <div style="border-top:1px solid #30363d;padding-top:14px;margin-top:6px;">
+          <div style="font-family:'Syne',sans-serif;font-size:.84rem;font-weight:700;margin-bottom:9px;color:#00c896;">Write a Review</div>
+          <div class="sp-row" id="pd-sp-row"></div>
+          <textarea class="rv-ta" id="pd-rv-ta" placeholder="Share your experience with this medicine..."></textarea>
+          <div class="alert err" id="pd-rv-err" style="margin-top:8px;"></div>
+          <div class="alert ok" id="pd-rv-ok" style="margin-top:8px;"></div>
+          <button class="btn" style="margin-top:9px;" onclick="submitPdRv()">Submit Review</button>
+        </div>
+      </div>
+    </div>
+    <div class="pd-bar" id="pd-bar"></div>
+  </div>
+</div>
+
+<!-- ══ ORDER ══ -->
+<div class="page" id="pg-order">
+  <nav class="nav">
+    <button class="icon-btn" onclick="navTo('pg-home')" style="font-size:.72rem;width:auto;padding:0 10px;font-weight:700;">← Back</button>
+    <div class="nav-logo">ASK<em>med</em></div>
+    <div style="width:44px"></div>
+  </nav>
+  <div class="order-wrap">
+    <h2>Place Your Order 📋</h2>
+    <div class="o-card">
+      <h4>🛒 Order Summary</h4>
+      <div id="o-items"></div>
+      <div class="o-trow"><span>Subtotal</span><span id="o-sub">₹0</span></div>
+      <div class="o-trow"><span>Delivery Charges</span><span style="color:#00c896;font-weight:600">FREE</span></div>
+      <div class="o-trow final"><span>Total Payable</span><strong id="o-total">₹0</strong></div>
+      <div id="o-delivery" style="margin-top:10px;font-weight:700;color:#00c896;font-size:.9rem;text-align:center;"></div>
+    </div>
+    <div class="o-card">
+      <h4>💳 Select Payment Method</h4>
+      <div class="pay-grid">
+        <div class="pay-opt on" id="pay-upi" onclick="selPay(this,'upi')"><div class="po-check">✓</div><div class="po-ico">📱</div><div class="po-name">UPI / GPay / PhonePe</div></div>
+        <div class="pay-opt" id="pay-card" onclick="selPay(this,'card')"><div class="po-check">✓</div><div class="po-ico">💳</div><div class="po-name">Credit / Debit Card</div></div>
+        <div class="pay-opt" id="pay-net" onclick="selPay(this,'net')"><div class="po-check">✓</div><div class="po-ico">🏦</div><div class="po-name">Net Banking</div></div>
+        <div class="pay-opt" id="pay-cod" onclick="selPay(this,'cod')"><div class="po-check">✓</div><div class="po-ico">💵</div><div class="po-name">Cash on Delivery</div></div>
+        <div class="pay-opt" id="pay-wallet" onclick="selPay(this,'wallet')"><div class="po-check">✓</div><div class="po-ico">👛</div><div class="po-name">Paytm / Wallet</div></div>
+        <div class="pay-opt" id="pay-emi" onclick="selPay(this,'emi')"><div class="po-check">✓</div><div class="po-ico">📅</div><div class="po-name">No Cost EMI</div></div>
+      </div>
+    </div>
+    <div class="o-btn-row">
+      <button class="btn" id="btn-confirm" onclick="placeOrder()">✅ Confirm Order</button>
+      <button class="btn blue" id="btn-pay" style="display:none" onclick="placeOrder()">💳 Pay Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SUCCESS ══ -->
+<div class="page" id="pg-success">
+  <div class="suc-wrap">
+    <div class="suc-ring">✅</div>
+    <h2>Order Confirmed!</h2>
+    <div class="suc-tag">🎉 Your order has been placed successfully</div>
+    <div class="oid-box" id="s-oid">Order #ASK-000000</div>
+    <div class="suc-details" id="s-details"></div>
+    <div class="msg-box wa" id="wa-box"><h5>💬 WhatsApp Message Sent!</h5><p id="wa-msg"></p></div>
+    <div class="msg-box sms"><h5>📱 SMS Confirmation Sent!</h5><p id="sms-msg"></p></div>
+    <div class="suc-btns">
+      <button class="btn" onclick="navTo('pg-feedback')">⭐ Leave a Review</button>
+      <button class="btn ghost" onclick="navTo('pg-home')">🏠 Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WISHLIST ══ -->
+<div class="page" id="pg-wishlist">
+  <nav class="nav">
+    <button class="icon-btn" onclick="navTo('pg-home')" style="font-size:.72rem;width:auto;padding:0 10px;font-weight:700;">← Back</button>
+    <div class="nav-logo">ASK<em>med</em></div>
+    <div style="width:44px"></div>
+  </nav>
+  <div class="wl-wrap">
+    <h2>❤️ My Wishlist</h2>
+    <div class="p-grid" id="wl-grid" style="padding-left:0;padding-right:0;"></div>
+  </div>
+</div>
+
+<!-- ══ FEEDBACK ══ -->
+<div class="page" id="pg-feedback">
+  <nav class="nav">
+    <button class="icon-btn" onclick="navTo('pg-home')" style="font-size:.72rem;width:auto;padding:0 10px;font-weight:700;">← Back</button>
+    <div class="nav-logo">ASK<em>med</em></div>
+    <div style="width:44px"></div>
+  </nav>
+  <div class="fb-wrap">
+    <h2>⭐ Reviews &amp; Feedback</h2>
+    <p style="color:#8b949e;font-size:.83rem;margin-bottom:18px;">Share your experience with ASK Medicine</p>
+    <div class="fb-card">
+      <h4>Rate ASK Medicine</h4>
+      <div class="g-star-row" id="g-stars">
+        <span class="gs" onclick="setGS(1)">⭐</span>
+        <span class="gs" onclick="setGS(2)">⭐</span>
+        <span class="gs" onclick="setGS(3)">⭐</span>
+        <span class="gs" onclick="setGS(4)">⭐</span>
+        <span class="gs" onclick="setGS(5)">⭐</span>
+      </div>
+      <textarea class="rv-ta" id="gr-ta" placeholder="Delivery, product quality, pricing, customer support..."></textarea>
+      <div class="alert err" id="gr-err" style="margin-top:8px;"></div>
+      <div class="alert ok" id="gr-ok" style="margin-top:8px;"></div>
+      <button class="btn" style="margin-top:9px;" onclick="submitGR()">Submit Review</button>
+    </div>
+    <h3 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:12px;">Customer Reviews</h3>
+    <div id="gr-list"></div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<div class="page" id="pg-contact">
+  <nav class="nav">
+    <button class="icon-btn" onclick="navTo('pg-home')" style="font-size:.72rem;width:auto;padding:0 10px;font-weight:700;">← Back</button>
+    <div class="nav-logo">ASK<em>med</em></div>
+    <div style="width:44px"></div>
+  </nav>
+  <div class="ct-wrap">
+    <h2>📞 Contact Us</h2>
+    <p style="color:#8b949e;font-size:.83rem;">We're available 24/7 — reach us anytime!</p>
+    <div class="ct-cards">
+      <div class="ct-card"><div class="ct-ico">📱</div><div><div class="ct-lbl">Phone / WhatsApp</div><div class="ct-val"><a href="tel:8807632324">+91 88076 32324</a></div><div class="ct-note">Available 24/7</div></div></div>
+      <div class="ct-card"><div class="ct-ico">✉️</div><div><div class="ct-lbl">Email Address</div><div class="ct-val"><a href="mailto:anithagunasundari05@gmail.com">anithagunasundari05@gmail.com</a></div><div class="ct-note">Reply within 2 hours</div></div></div>
+      <div class="ct-card"><div class="ct-ico">📸</div><div><div class="ct-lbl">Instagram</div><div class="ct-val"><a href="https://instagram.com/ask_medicine_2413" target="_blank">@ask_medicine_2413</a></div><div class="ct-note">DM for quick support</div></div></div>
+    </div>
+    <div class="soc-row">
+      <a class="soc-btn" href="https://wa.me/918807632324" target="_blank">💬 WhatsApp</a>
+      <a class="soc-btn" href="mailto:anithagunasundari05@gmail.com">📧 Email</a>
+      <a class="soc-btn" href="https://instagram.com/ask_medicine_2413" target="_blank">📸 Instagram</a>
+    </div>
+    <div class="ct-hrs">
+      <div class="ct-h"><div class="day">Weekdays</div><div class="time">8 AM – 10 PM</div></div>
+      <div class="ct-h"><div class="day">Weekends</div><div class="time">9 AM – 8 PM</div></div>
+      <div class="ct-h"><div class="day">WhatsApp</div><div class="time">24 / 7</div></div>
+      <div class="ct-h"><div class="day">Emergency</div><div class="time">Always Open</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<div class="page" id="pg-about">
+  <nav class="nav">
+    <button class="icon-btn" onclick="navTo('pg-home')" style="font-size:.72rem;width:auto;padding:0 10px;font-weight:700;">← Back</button>
+    <div class="nav-logo">ASK<em>med</em></div>
+    <div style="width:44px"></div>
+  </nav>
+  <div class="ab-wrap">
+    <div class="ab-hero">
+      <div class="ab-brand">ASK<em>med</em>icine</div>
+      <div class="ab-tag">🇮🇳 India's Trusted Bulk Medical Wholesale Platform</div>
+      <div class="ab-desc">Born from a simple but powerful belief — every medical shop owner in India deserves genuine medicines at honest wholesale prices, without the burden of middlemen or unreliable stock.</div>
+    </div>
+    <div class="ab-stats">
+      <div class="ab-stat"><div class="num">10K+</div><div class="lbl">Shop Owners</div></div>
+      <div class="ab-stat"><div class="num">20K+</div><div class="lbl">Medicines</div></div>
+      <div class="ab-stat"><div class="num">50+</div><div class="lbl">Top Brands</div></div>
+    </div>
+    <div class="ab-card"><h4>🎯 Our Mission</h4><p>To democratize pharmaceutical wholesale in India — empowering small and medium pharmacy owners with direct access to genuine medicines at manufacturer-level pricing.</p></div>
+    <div class="ab-card"><h4>✅ Why ASK Medicine?</h4><p>💊 <strong>100% Genuine Medicines</strong> — Licensed manufacturers only.<br><br>💰 <strong>Wholesale Pricing</strong> — Save 20–40% vs traditional distributors.<br><br>🚀 <strong>Fast Delivery</strong> — Same or next day across Tamil Nadu.<br><br>🔔 <strong>Monthly Reminders</strong> — Never run out of stock.<br><br>🤝 <strong>24/7 Support</strong> — WhatsApp support always ready.</p></div>
+    <div class="ab-card"><h4>👩‍💼 Our Founder</h4><div class="founder-row"><div class="founder-av">👩</div><div><div class="founder-name">Anitha Gunasundari</div><div class="founder-role">Founder &amp; CEO — ASK Medicine</div><div class="founder-bio">A passionate healthcare entrepreneur from Tamil Nadu with a clear vision: make quality medicines genuinely accessible and affordable for every medical shop owner across India.</div></div></div></div>
+    <div class="ab-card"><h4>📍 Reach Us</h4><p>📞 <strong>+91 88076 32324</strong><br>✉️ <strong>anithagunasundari05@gmail.com</strong><br>📸 <strong>@ask_medicine_2413</strong> on Instagram<br>🏢 Tamil Nadu, India</p></div>
+  </div>
+</div>
+
+<!-- ══ ORDERS ══ -->
+<div class="page" id="pg-orders">
+  <nav class="nav">
+    <button class="icon-btn" onclick="navTo('pg-home')" style="font-size:.72rem;width:auto;padding:0 10px;font-weight:700;">← Back</button>
+    <div class="nav-logo">ASK<em>med</em></div>
+    <div style="width:44px"></div>
+  </nav>
+  <div style="padding:16px 16px 80px;">
+    <h2 style="margin-bottom:4px;">📦 My Orders</h2>
+    <p style="color:#8b949e;font-size:.83rem;margin-bottom:18px;">Your complete order history</p>
+    <div id="orders-list"></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
